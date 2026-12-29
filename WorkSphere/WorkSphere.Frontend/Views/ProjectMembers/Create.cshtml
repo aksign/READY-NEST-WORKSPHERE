@@ -1,0 +1,59 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model WorkSphere.Frontend.Models.ProjectMemberViewModel
+
+@{
+    ViewData["Title"] = "Add Project Member";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Add Project Member</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="ProjectId" class="form-label">
+                        Select Project
+                    </label>
+
+                    <select asp-for="ProjectId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Projects, "ProjectId", "ProjectName"))">
+                        <option value="">-- Select Project --</option>
+                    </select>
+
+                    <span asp-validation-for="ProjectId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UserId" class="form-label">
+                        Select User
+                    </label>
+
+                    <select asp-for="UserId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Users, "UserId", "FullName"))">
+                        <option value="">-- Select User --</option>
+                    </select>
+
+                    <span asp-validation-for="UserId"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Member
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

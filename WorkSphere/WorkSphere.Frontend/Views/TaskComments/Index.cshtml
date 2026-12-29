@@ -1,0 +1,94 @@
+﻿@model List<WorkSphere.Frontend.Models.TaskCommentViewModel>
+
+@{
+    ViewData["Title"] = "Task Comments";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Task Comments</h2>
+            <p class="text-muted">View and manage task discussions.</p>
+        </div>
+
+        @if (Context.Session.GetString("UserRole") == "Administrator" ||
+     Context.Session.GetString("UserRole") == "Project Manager")
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                + Add Comment
+            </a>
+        }
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Task</th>
+                        <th>User</th>
+                        <th>Comment</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var comment in Model)
+                        {
+                            <tr>
+                                <td>@comment.CommentId</td>
+                                <td>@comment.TaskTitle</td>
+                                <td>@comment.UserName</td>
+                                <td>@comment.CommentText</td>
+                                <td>@comment.CreatedAt.ToString("dd-MM-yyyy HH:mm")</td>
+                                <td>
+                                    @if (Context.Session.GetString("UserRole") == "Administrator" ||
+                                         Context.Session.GetString("UserRole") == "Project Manager")
+                                    {
+                                        <form asp-action="Delete"
+                                              asp-route-id="@comment.CommentId"
+                                              method="post"
+                                              class="d-inline">
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Delete this comment?')">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No actions available</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">
+                                No comments found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>

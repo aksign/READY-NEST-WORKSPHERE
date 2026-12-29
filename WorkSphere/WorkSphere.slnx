@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="WorkSphere.API/WorkSphere.API.csproj" />
+  <Project Path="WorkSphere.Frontend/WorkSphere.Frontend.csproj" Id="75470919-7919-4be9-af79-bab5aae3dd0e" />
 </Solution>

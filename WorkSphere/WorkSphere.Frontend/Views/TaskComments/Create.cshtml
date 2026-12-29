@@ -1,0 +1,74 @@
+﻿@model WorkSphere.Frontend.Models.TaskCommentViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Add Comment";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Add Task Comment</h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="TaskId" class="form-label">
+                        Select Task
+                    </label>
+
+                    <select asp-for="TaskId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Tasks, "TaskId", "Title"))">
+                        <option value="">-- Select Task --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UserId" class="form-label">
+                        Select User
+                    </label>
+
+                    <select asp-for="UserId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Users, "UserId", "FullName"))">
+                        <option value="">-- Select User --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CommentText" class="form-label">
+                        Comment
+                    </label>
+
+                    <textarea asp-for="CommentText"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Write your comment..."></textarea>
+
+                    <span asp-validation-for="CommentText"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Comment
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

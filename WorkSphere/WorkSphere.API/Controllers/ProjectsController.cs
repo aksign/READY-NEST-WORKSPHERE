@@ -8,7 +8,7 @@ namespace WorkSphere.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Administrator,Project Manager")]
+    [Authorize]
     public class ProjectsController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
@@ -24,7 +24,20 @@ namespace WorkSphere.API.Controllers
 
             return Ok(projects);
         }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProject(int id)
+        {
+            var project = await _context.Projects.FindAsync(id);
+
+            if (project == null)
+            {
+                return NotFound("Project not found.");
+            }
+
+            return Ok(project);
+        }
         [HttpPost]
+        [Authorize(Roles = "Administrator,Project Manager")]
         public async Task<IActionResult> CreateProject(Project newProject)
         {
             newProject.ProjectId = 0;
@@ -37,6 +50,7 @@ namespace WorkSphere.API.Controllers
             return StatusCode(201, newProject);
         }
         [HttpPut("{id}")]
+        [Authorize(Roles = "Administrator,Project Manager")]
         public async Task<IActionResult> UpdateProject(int id, Project updatedProject)
         {
             var project = await _context.Projects.FindAsync(id);
@@ -56,7 +70,9 @@ namespace WorkSphere.API.Controllers
 
             return Ok(project);
         }
+
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Administrator,Project Manager")]
         public async Task<IActionResult> DeleteProject(int id)
         {
             var project = await _context.Projects.FindAsync(id);

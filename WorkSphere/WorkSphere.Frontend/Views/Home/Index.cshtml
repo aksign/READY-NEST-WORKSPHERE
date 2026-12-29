@@ -1,0 +1,62 @@
+﻿@model WorkSphere.Frontend.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="fw-bold mb-2">Dashboard</h2>
+    <p class="text-muted">Welcome to WorkSphere Project Management System.</p>
+
+    <div class="row mt-4 g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Projects</h6>
+                    <h2 class="fw-bold">@Model.TotalProjects</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Tasks</h6>
+                    <h2 class="fw-bold">@Model.TotalTasks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">In Progress</h6>
+                    <h2 class="fw-bold">@Model.InProgressTasks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-muted">Completed Tasks</h6>
+                    <h2 class="fw-bold">@Model.CompletedTasks</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h5 class="fw-bold">Welcome to WorkSphere</h5>
+            <p class="text-muted mb-0">
+                Manage projects, assign tasks and track team progress
+                from one place.
+            </p>
+        </div>
+    </div>
+
+</div>

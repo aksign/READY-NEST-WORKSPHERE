@@ -49,10 +49,23 @@ namespace WorkSphere.API.Controllers
 
             return Ok(tasks);
         }
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetTask(int id)
+        {
+            var task = await _context.WorkTasks.FindAsync(id);
+
+            if (task == null)
+            {
+                return NotFound("Task not found.");
+            }
+
+            return Ok(task);
+        }
         //public IActionResult GetTasks()
         //{
         //    return Ok(tasks);
         //}
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpPost]
         public async Task<IActionResult> CreateTask(WorkTask newTask)
         {
@@ -75,6 +88,7 @@ namespace WorkSphere.API.Controllers
 
         //    return StatusCode(201, newTask);
         //}
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateTask(int id, WorkTask updatedTask)
         {
@@ -111,7 +125,7 @@ namespace WorkSphere.API.Controllers
 
         //    return Ok(task);
         //}
-
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteTask(int id)
         {

@@ -97,6 +97,7 @@ namespace WorkSphere.API.Controllers
         }
 
         // POST: api/TaskComments
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpPost]
         public async Task<IActionResult> AddComment(
             TaskCommentRequest request)
@@ -128,6 +129,7 @@ namespace WorkSphere.API.Controllers
         }
 
         // DELETE: api/TaskComments/1
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteComment(int id)
         {

@@ -67,6 +67,7 @@ namespace WorkSphere.API.Controllers
         }
 
         // POST: api/ProjectMembers
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpPost]
         public async Task<IActionResult> AddProjectMember(
             ProjectMemberRequest request)
@@ -104,6 +105,7 @@ namespace WorkSphere.API.Controllers
         }
 
         // DELETE: api/ProjectMembers/1
+        [Authorize(Roles = "Administrator,Project Manager")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> RemoveProjectMember(int id)
         {
